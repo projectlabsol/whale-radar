@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Whale Radar | Solana Intelligence</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    :root {
+        --bg: #020807;
+        --panel: #07110f;
+        --panel2: #0a1513;
+        --border: rgba(86, 255, 195, 0.13);
+        --border2: rgba(255,255,255,.07);
+        --text: #f3f7f6;
+        --muted: #82958f;
+        --green: #4cffb1;
+        --yellow: #ffd65c;
+        --red: #ff6579;
+        --blue: #59b7ff;
+        --purple: #be8cff;
+    }
+
+    html {
+        background: var(--bg);
+        min-height: 100%;
+    }
+
+    body {
+        min-height: 100vh;
+        font-family:
+            Inter,
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            sans-serif;
+
+        color: var(--text);
+
+        background:
+            radial-gradient(
+                circle at 15% 0%,
+                rgba(28, 255, 174, .07),
+                transparent 32%
+            ),
+            radial-gradient(
+                circle at 95% 10%,
+                rgba(67, 145, 255, .06),
+                transparent 30%
+            ),
+            #020807;
+
+        background-attachment: fixed;
+    }
+
+    button,
+    input {
+        font: inherit;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .page {
+        width: min(1420px, calc(100% - 34px));
+        margin: 0 auto;
+        padding-bottom: 70px;
+    }
+
+    /* HEADER */
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+
+        padding: 22px 0;
+
+        border-bottom:
+            1px solid rgba(255,255,255,.06);
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo {
+        width: 48px;
+        height: 48px;
+
+        display: grid;
+        place-items: center;
+
+        border-radius: 14px;
+
+        font-size: 27px;
+
+        background:
+            linear-gradient(
+                145deg,
+                rgba(76,255,177,.16),
+                rgba(76,255,177,.03)
+            );
+
+        border:
+            1px solid rgba(76,255,177,.25);
+
+        box-shadow:
+            0 0 35px rgba(76,255,177,.08);
+    }
+
+    .brand h1 {
+        font-size: 20px;
+        letter-spacing: -.5px;
+    }
+
+    .brand p {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 3px;
+    }
+
+    .header-right {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .status {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+
+        font-size: 11px;
+        font-weight: 800;
+
+        padding: 9px 12px;
+
+        border-radius: 999px;
+
+        color: var(--green);
+
+        background:
+            rgba(76,255,177,.07);
+
+        border:
+            1px solid rgba(76,255,177,.16);
+    }
+
+    .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+
+        box-shadow:
+            0 0 12px var(--green);
+    }
+
+    .demo-badge {
+        font-size: 10px;
+        font-weight: 800;
+
+        color: var(--yellow);
+
+        border:
+            1px solid rgba(255,214,92,.2);
+
+        background:
+            rgba(255,214,92,.06);
+
+        padding: 9px 12px;
+        border-radius: 999px;
+    }
+
+    /* HERO */
+
+    .hero {
+        padding: 48px 0 25px;
+    }
+
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+
+        padding: 6px 10px;
+
+        border-radius: 999px;
+
+        font-size: 10px;
+        font-weight: 900;
+
+        color: var(--green);
+
+        background:
+            rgba(76,255,177,.06);
+
+        border:
+            1px solid rgba(76,255,177,.18);
+
+        margin-bottom: 15px;
+    }
+
+    .hero h2 {
+        max-width: 900px;
+
+        font-size:
+            clamp(38px, 6vw, 78px);
+
+        line-height: .98;
+        letter-spacing: -4px;
+
+        margin-bottom: 18px;
+    }
+
+    .hero h2 span {
+        color: var(--green);
+    }
+
+    .hero-description {
+        max-width: 760px;
+
+        color: var(--muted);
+
+        line-height: 1.65;
+
+        font-size: 14px;
+    }
+
+    /* SEARCH */
+
+    .search-wrap {
+        margin-top: 28px;
+
+        display: flex;
+        gap: 10px;
+
+        max-width: 900px;
+    }
+
+    .search-box {
+        flex: 1;
+
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        padding: 0 15px;
+
+        min-height: 52px;
+
+        background:
+            rgba(8,19,16,.92);
+
+        border:
+            1px solid var(--border);
+
+        border-radius: 13px;
+    }
+
+    .search-box span {
+        opacity: .5;
+    }
+
+    .search-box input {
+        width: 100%;
+
+        color: #fff;
+        background: transparent;
+        border: none;
+        outline: none;
+
+        font-size: 13px;
+    }
+
+    .search-box input::placeholder {
+        color: #60716c;
+    }
+
+    .search-btn {
+        min-height: 52px;
+
+        padding: 0 24px;
+
+        border: none;
+        border-radius: 13px;
+
+        cursor: pointer;
+
+        color: #03100b;
+        background: var(--green);
+
+        font-weight: 900;
+        font-size: 12px;
+
+        transition: .2s;
+    }
+
+    .search-btn:hover {
+        transform: translateY(-1px);
+        box-shadow:
+            0 8px 30px rgba(76,255,177,.15);
+    }
+
+    .search-message {
+        margin-top: 10px;
+
+        font-size: 11px;
+        color: var(--muted);
+
+        min-height: 16px;
+    }
+
+    /* METRICS */
+
+    .metrics {
+        display: grid;
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 10px;
+
+        margin: 18px 0 28px;
+    }
+
+    .metric {
+        padding: 18px;
+
+        border-radius: 15px;
+
+        background:
+            linear-gradient(
+                145deg,
+                rgba(11,25,21,.96),
+                rgba(5,13,11,.96)
+            );
+
+        border:
+            1px solid var(--border);
+    }
+
+    .metric-label {
+        font-size: 10px;
+        color: var(--muted);
+        font-weight: 800;
+
+        text-transform: uppercase;
+        letter-spacing: .6px;
+    }
+
+    .metric-value {
+        margin-top: 8px;
+
+        font-size: 28px;
+        font-weight: 900;
+
+        letter-spacing: -1.3px;
+    }
+
+    .metric-small {
+        margin-top: 5px;
+
+        font-size: 10px;
+        color: var(--muted);
+    }
+
+    .green {
+        color: var(--green);
+    }
+
+    .yellow {
+        color: var(--yellow);
+    }
+
+    .red {
+        color: var(--red);
+    }
+
+    .blue {
+        color: var(--blue);
+    }
+
+    /* GRID */
+
+    .main-grid {
+        display: grid;
+        grid-template-columns:
+            minmax(0, 1.7fr)
+            minmax(330px, .7fr);
+
+        gap: 12px;
+    }
+
+    .panel {
+        background:
+            rgba(5,14,12,.93);
+
+        border:
+            1px solid var(--border);
+
+        border-radius: 17px;
+
+        overflow: hidden;
+    }
+
+    .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+
+        padding: 17px 18px;
+
+        border-bottom:
+            1px solid rgba(255,255,255,.06);
+    }
+
+    .panel-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        font-size: 13px;
+        font-weight: 900;
+    }
+
+    .panel-sub {
+        margin-top: 4px;
+
+        color: var(--muted);
+        font-size: 10px;
+    }
+
+    .counter {
+        min-width: 29px;
+        height: 29px;
+
+        display: grid;
+        place-items: center;
+
+        border-radius: 50%;
+
+        background:
+            rgba(255,255,255,.04);
+
+        border:
+            1px solid rgba(255,255,255,.07);
+
+        font-size: 10px;
+        font-weight: 900;
+    }
+
+    /* WHALE LIST */
+
+    .whale-list {
+        padding: 9px;
+    }
+
+    .whale-row {
+        display: grid;
+
+        grid-template-columns:
+            minmax(170px, 1.3fr)
+            .75fr
+            .8fr
+            .8fr
+            .8fr;
+
+        gap: 8px;
+
+        align-items: center;
+
+        padding: 13px;
+
+        border-radius: 11px;
+
+        border:
+            1px solid rgba(255,255,255,.055);
+
+        background:
+            rgba(255,255,255,.018);
+
+        margin-bottom: 7px;
+    }
+
+    .whale-row:hover {
+        background:
+            rgba(76,255,177,.025);
+
+        border-color:
+            rgba(76,255,177,.12);
+    }
+
+    .token-main {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        min-width: 0;
+    }
+
+    .token-icon {
+        width: 38px;
+        height: 38px;
+
+        flex: 0 0 38px;
+
+        display: grid;
+        place-items: center;
+
+        border-radius: 10px;
+
+        background:
+            rgba(76,255,177,.07);
+
+        border:
+            1px solid rgba(76,255,177,.13);
+
+        font-size: 18px;
+    }
+
+    .token-name {
+        font-size: 13px;
+        font-weight: 900;
+    }
+
+    .token-ca {
+        color: var(--muted);
+
+        font-size: 9px;
+
+        margin-top: 4px;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        max-width: 170px;
+    }
+
+    .cell-label {
+        display: block;
+
+        color: #61736e;
+
+        font-size: 8px;
+        font-weight: 800;
+
+        text-transform: uppercase;
+
+        margin-bottom: 4px;
+    }
+
+    .cell-value {
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .score {
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        min-width: 46px;
+
+        padding: 5px 8px;
+
+        border-radius: 8px;
+
+        font-size: 11px;
+        font-weight: 900;
+
+        color: var(--green);
+
+        background:
+            rgba(76,255,177,.07);
+
+        border:
+            1px solid rgba(76,255,177,.14);
+    }
+
+    /* SIDE */
+
+    .side-stack {
+        display: grid;
+        gap: 12px;
+    }
+
+    .cluster {
+        padding: 13px;
+
+        margin: 9px;
+
+        border-radius: 12px;
+
+        background:
+            rgba(255,255,255,.02);
+
+        border:
+            1px solid rgba(255,255,255,.06);
+    }
+
+    .cluster-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .cluster-name {
+        font-size: 13px;
+        font-weight: 900;
+    }
+
+    .cluster-badge {
+        padding: 5px 8px;
+
+        border-radius: 999px;
+
+        font-size: 9px;
+        font-weight: 900;
+
+        color: var(--yellow);
+
+        background:
+            rgba(255,214,92,.06);
+
+        border:
+            1px solid rgba(255,214,92,.15);
+    }
+
+    .cluster-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 6px;
+
+        margin-top: 12px;
+    }
+
+    .mini {
+        padding: 8px;
+
+        border-radius: 8px;
+
+        background:
+            rgba(255,255,255,.025);
+    }
+
+    .mini span {
+        display: block;
+
+        color: var(--muted);
+
+        font-size: 8px;
+
+        margin-bottom: 4px;
+    }
+
+    .mini strong {
+        font-size: 11px;
+    }
+
+    /* SMART WHALES */
+
+    .smart-wallet {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+
+        padding: 12px 13px;
+
+        margin: 0 9px 8px;
+
+        border:
+            1px solid rgba(255,255,255,.055);
+
+        border-radius: 11px;
+    }
+
+    .wallet-address {
+        font-size: 11px;
+        font-weight: 900;
+    }
+
+    .wallet-sub {
+        font-size: 9px;
+        color: var(--muted);
+        margin-top: 4px;
+    }
+
+    .win-rate {
+        text-align: right;
+    }
+
+    .win-rate strong {
+        display: block;
+        color: var(--green);
+        font-size: 13px;
+    }
+
+    .win-rate span {
+        font-size: 8px;
+        color: var(--muted);
+    }
+
+    /* ALERT */
+
+    .risk-panel {
+        margin-top: 12px;
+
+        padding: 16px;
+
+        border-radius: 15px;
+
+        border:
+            1px solid rgba(255,101,121,.16);
+
+        background:
+            linear-gradient(
+                120deg,
+                rgba(255,101,121,.045),
+                rgba(255,255,255,.012)
+            );
+    }
+
+    .risk-title {
+        font-size: 12px;
+        font-weight: 900;
+
+        margin-bottom: 6px;
+    }
+
+    .risk-text {
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    /* FOOTER */
+
+    footer {
+        margin-top: 34px;
+
+        padding-top: 20px;
+
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+
+        border-top:
+            1px solid rgba(255,255,255,.05);
+
+        color: #53655f;
+
+        font-size: 9px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 1000px) {
+        .metrics {
+            grid-template-columns:
+                repeat(2, 1fr);
+        }
+
+        .main-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 720px) {
+        .page {
+            width:
+                min(100% - 20px, 1420px);
+        }
+
+        header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .hero {
+            padding-top: 32px;
+        }
+
+        .hero h2 {
+            letter-spacing: -2.5px;
+        }
+
+        .search-wrap {
+            flex-direction: column;
+        }
+
+        .metrics {
+            grid-template-columns: 1fr;
+        }
+
+        .whale-row {
+            grid-template-columns:
+                1fr 1fr;
+        }
+
+        .token-main {
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            flex-direction: column;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header>
+
+        <div class="brand">
+
+            <div class="logo">
+                🐋
+            </div>
+
+            <div>
+                <h1>WHALE RADAR</h1>
+                <p>Solana On-Chain Intelligence</p>
+            </div>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="demo-badge">
+                DEMO DATA
+            </div>
+
+            <div class="status">
+                <span class="dot"></span>
+                RADAR ACTIVE
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            ◈ SOLANA WHALE INTELLIGENCE
+        </div>
+
+        <h2>
+            Follow the money.
+            <br>
+            <span>Find the whales.</span>
+        </h2>
+
+        <p class="hero-description">
+
+            Detect large token purchases, whale clusters,
+            smart wallets and suspicious insider activity.
+            Whale Radar analyzes on-chain behavior to help
+            identify unusual capital movements before they
+            become obvious to the wider market.
+
+        </p>
+
+
+        <div class="search-wrap">
+
+            <div class="search-box">
+                <span>⌕</span>
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Paste a Solana token CA or wallet address..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <button
+                class="search-btn"
+                id="scanButton"
+            >
+                ANALYZE
+            </button>
+
+        </div>
+
+        <div
+            class="search-message"
+            id="searchMessage"
+        >
+            Search interface ready. Real on-chain analysis will be connected next.
+        </div>
+
+    </section>
+
+
+    <section class="metrics">
+
+        <article class="metric">
+
+            <div class="metric-label">
+                Whale Buys Detected
+            </div>
+
+            <div
+                class="metric-value green"
+                id="metricBuys"
+            >
+                12
+            </div>
+
+            <div class="metric-small">
+                Last monitoring cycle
+            </div>
+
+        </article>
+
+
+        <article class="metric">
+
+            <div class="metric-label">
+                Active Whale Clusters
+            </div>
+
+            <div class="metric-value yellow">
+                3
+            </div>
+
+            <div class="metric-small">
+                Multiple wallets entering
+            </div>
+
+        </article>
+
+
+        <article class="metric">
+
+            <div class="metric-label">
+                Smart Whales
+            </div>
+
+            <div class="metric-value blue">
+                8
+            </div>
+
+            <div class="metric-small">
+                High-quality wallets tracked
+            </div>
+
+        </article>
+
+
+        <article class="metric">
+
+            <div class="metric-label">
+                Insider Alerts
+            </div>
+
+            <div class="metric-value red">
+                2
+            </div>
+
+            <div class="metric-small">
+                Requires investigation
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <main class="main-grid">
+
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <div class="panel-title">
+                        🐋 RECENT WHALE BUYS
+                    </div>
+
+                    <div class="panel-sub">
+                        Large recent token entries detected by the radar
+                    </div>
+
+                </div>
+
+                <div
+                    class="counter"
+                    id="whaleCounter"
+                >
+                    5
+                </div>
+
+            </div>
+
+
+            <div
+                class="whale-list"
+                id="whaleList"
+            >
+            </div>
+
+        </section>
+
+
+        <aside class="side-stack">
+
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="panel-title">
+                            🔥 WHALE CLUSTERS
+                        </div>
+
+                        <div class="panel-sub">
+                            Several large wallets entering the same token
+                        </div>
+
+                    </div>
+
+                    <div class="counter">
+                        3
+                    </div>
+
+                </div>
+
+
+                <div id="clusterList">
+                </div>
+
+            </section>
+
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="panel-title">
+                            🧠 SMART WHALES
+                        </div>
+
+                        <div class="panel-sub">
+                            Wallets with strong historical behavior
+                        </div>
+
+                    </div>
+
+                    <div class="counter">
+                        4
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="smartWalletList"
+                    style="padding-top:9px;"
+                >
+                </div>
+
+            </section>
+
+        </aside>
+
+    </main>
+
+
+    <section class="risk-panel">
+
+        <div class="risk-title">
+            ⚠️ INSIDER / DEV RISK MONITOR
+        </div>
+
+        <div class="risk-text">
+
+            Whale Radar will attempt to distinguish genuine whale
+            activity from deployer wallets, related wallets,
+            exchange wallets, liquidity operations and coordinated
+            funding patterns. A large purchase alone does not mean
+            that a wallet is a profitable smart whale.
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <div>
+            WHALE RADAR · SOLANA INTELLIGENCE
+        </div>
+
+        <div>
+            Data shown in this first version is DEMO DATA — not financial advice.
+        </div>
+
+    </footer>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   DEMO DATA
+
+   IMPORTANT:
+   These are sample records used only to build the interface.
+   The real Solana scanner will replace them later.
+   =========================================================
+*/
+
+const whaleBuys = [
+
+    {
+        token: "$WHALE",
+        icon: "🐋",
+        ca: "DemoCA...9FXp",
+        amount: 42.8,
+        wallet: "7KbP...x91Q",
+        age: "48 sec",
+        score: 94
+    },
+
+    {
+        token: "$OCEAN",
+        icon: "🌊",
+        ca: "DemoCA...7Laa",
+        amount: 31.4,
+        wallet: "3JfR...p82M",
+        age: "1 min",
+        score: 88
+    },
+
+    {
+        token: "$DEEP",
+        icon: "🔱",
+        ca: "DemoCA...22Fo",
+        amount: 27.6,
+        wallet: "9MeQ...z11A",
+        age: "2 min",
+        score: 84
+    },
+
+    {
+        token: "$SONAR",
+        icon: "📡",
+        ca: "DemoCA...8TPq",
+        amount: 18.9,
+        wallet: "6WaD...k90L",
+        age: "4 min",
+        score: 79
+    },
+
+    {
+        token: "$WAVE",
+        icon: "🌐",
+        ca: "DemoCA...4PLe",
+        amount: 15.2,
+        wallet: "B83x...FQ7s",
+        age: "6 min",
+        score: 74
+    }
+
+];
+
+
+const whaleClusters = [
+
+    {
+        token: "$WHALE",
+        whales: 5,
+        sol: 127.4,
+        minutes: 4,
+        score: 94
+    },
+
+    {
+        token: "$OCEAN",
+        whales: 4,
+        sol: 88.2,
+        minutes: 6,
+        score: 86
+    },
+
+    {
+        token: "$DEEP",
+        whales: 3,
+        sol: 61.7,
+        minutes: 8,
+        score: 79
+    }
+
+];
+
+
+const smartWallets = [
+
+    {
+        wallet: "7KbP...x91Q",
+        trades: 27,
+        winRate: 81
+    },
+
+    {
+        wallet: "3JfR...p82M",
+        trades: 19,
+        winRate: 76
+    },
+
+    {
+        wallet: "9MeQ...z11A",
+        trades: 34,
+        winRate: 73
+    },
+
+    {
+        wallet: "6WaD...k90L",
+        trades: 22,
+        winRate: 68
+    }
+
+];
+
+
+/* =========================================================
+   RENDER WHALE BUYS
+   =========================================================
+*/
+
+function renderWhaleBuys(items) {
+
+    const root =
+        document.getElementById(
+            "whaleList"
+        );
+
+    const counter =
+        document.getElementById(
+            "whaleCounter"
+        );
+
+    counter.textContent =
+        items.length;
+
+
+    if (!items.length) {
+
+        root.innerHTML = `
+            <div style="
+                padding:30px;
+                text-align:center;
+                color:#73857f;
+                font-size:12px;
+            ">
+                No matching whale activity found.
+            </div>
+        `;
+
+        return;
+    }
+
+
+    root.innerHTML =
+        items.map((item) => `
+
+            <article class="whale-row">
+
+                <div class="token-main">
+
+                    <div class="token-icon">
+                        ${item.icon}
+                    </div>
+
+                    <div>
+
+                        <div class="token-name">
+                            ${item.token}
+                        </div>
+
+                        <div class="token-ca">
+                            ${item.ca}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span class="cell-label">
+                        Whale Buy
+                    </span>
+
+                    <div class="cell-value green">
+                        ${item.amount.toFixed(1)} SOL
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span class="cell-label">
+                        Wallet
+                    </span>
+
+                    <div class="cell-value">
+                        ${item.wallet}
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span class="cell-label">
+                        Detected
+                    </span>
+
+                    <div class="cell-value">
+                        ${item.age}
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span class="cell-label">
+                        Whale Score
+                    </span>
+
+                    <div class="score">
+                        ${item.score}/100
+                    </div>
+
+                </div>
+
+            </article>
+
+        `).join("");
+
+}
+
+
+/* =========================================================
+   CLUSTERS
+   =========================================================
+*/
+
+function renderClusters() {
+
+    const root =
+        document.getElementById(
+            "clusterList"
+        );
+
+
+    root.innerHTML =
+        whaleClusters.map((item) => `
+
+            <article class="cluster">
+
+                <div class="cluster-top">
+
+                    <div class="cluster-name">
+                        ${item.token}
+                    </div>
+
+                    <div class="cluster-badge">
+                        CLUSTER ${item.score}
+                    </div>
+
+                </div>
+
+
+                <div class="cluster-stats">
+
+                    <div class="mini">
+
+                        <span>
+                            WHALES
+                        </span>
+
+                        <strong>
+                            ${item.whales}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="mini">
+
+                        <span>
+                            TOTAL BUY
+                        </span>
+
+                        <strong class="green">
+                            ${item.sol} SOL
+                        </strong>
+
+                    </div>
+
+
+                    <div class="mini">
+
+                        <span>
+                            WINDOW
+                        </span>
+
+                        <strong>
+                            ${item.minutes}m
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `).join("");
+
+}
+
+
+/* =========================================================
+   SMART WALLETS
+   =========================================================
+*/
+
+function renderSmartWallets() {
+
+    const root =
+        document.getElementById(
+            "smartWalletList"
+        );
+
+
+    root.innerHTML =
+        smartWallets.map((item) => `
+
+            <article class="smart-wallet">
+
+                <div>
+
+                    <div class="wallet-address">
+                        🧠 ${item.wallet}
+                    </div>
+
+                    <div class="wallet-sub">
+                        ${item.trades} tracked trades
+                    </div>
+
+                </div>
+
+
+                <div class="win-rate">
+
+                    <strong>
+                        ${item.winRate}%
+                    </strong>
+
+                    <span>
+                        WIN RATE
+                    </span>
+
+                </div>
+
+            </article>
+
+        `).join("");
+
+}
+
+
+/* =========================================================
+   SEARCH
+   =========================================================
+*/
+
+function performSearch() {
+
+    const input =
+        document.getElementById(
+            "searchInput"
+        );
+
+    const message =
+        document.getElementById(
+            "searchMessage"
+        );
+
+    const query =
+        input.value
+            .trim()
+            .toLowerCase();
+
+
+    if (!query) {
+
+        renderWhaleBuys(
+            whaleBuys
+        );
+
+        message.textContent =
+            "Enter a token CA, wallet or token name.";
+
+        return;
+    }
+
+
+    const filtered =
+        whaleBuys.filter((item) => {
+
+            return (
+                item.token
+                    .toLowerCase()
+                    .includes(query)
+
+                ||
+
+                item.ca
+                    .toLowerCase()
+                    .includes(query)
+
+                ||
+
+                item.wallet
+                    .toLowerCase()
+                    .includes(query)
+            );
+
+        });
+
+
+    renderWhaleBuys(
+        filtered
+    );
+
+
+    if (filtered.length) {
+
+        message.textContent =
+            `${filtered.length} matching whale record(s) found in demo data.`;
+
+    } else {
+
+        message.textContent =
+            "No demo record found. Real Solana CA/wallet scanning will be connected in the next stage.";
+
+    }
+
+}
+
+
+document
+    .getElementById(
+        "scanButton"
+    )
+    .addEventListener(
+        "click",
+        performSearch
+    );
+
+
+document
+    .getElementById(
+        "searchInput"
+    )
+    .addEventListener(
+        "keydown",
+        (event) => {
+
+            if (
+                event.key === "Enter"
+            ) {
+
+                performSearch();
+
+            }
+        }
+    );
+
+
+/* =========================================================
+   START
+   =========================================================
+*/
+
+renderWhaleBuys(
+    whaleBuys
+);
+
+renderClusters();
+
+renderSmartWallets();
+
+</script>
+
+</body>
+</html>
